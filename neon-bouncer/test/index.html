@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Neon Space Bouncer: test guide and feedback</title>
+<meta name="description" content="What to try in the test version of Neon Space Bouncer, and a form to say how it went.">
+<style>
+:root { color-scheme: dark; --bg: #07050f; --panel: #120e20; --text: #e6e3f2; --dim: #a9a3c4; --line: #2a2440; --edge: #6d6494; --accent: #5ce1ff; --bad: #ff9a8a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.75rem 0 .6rem; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.4rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dim, .hint { color: var(--dim); }
+.hint { font-size: .92rem; margin: 0 0 .5rem; }
+dl.look { border-top: 1px solid var(--line); }
+dl.look div { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+dl.look dt { font-weight: 600; }
+dl.look dt span { font-weight: 400; color: var(--dim); }
+dl.look dd { margin: .15rem 0 0; }
+form { margin-top: 1rem; }
+.field { margin: 0 0 1.6rem; border: 0; padding: 0; min-width: 0; }
+.field > label, legend { display: block; font-weight: 600; margin-bottom: .4rem; padding: 0; }
+input[type=text], input[type=number], select, textarea { width: 100%; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: .7rem .8rem; }
+textarea { min-height: 5.5rem; resize: vertical; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+.choices label { position: relative; }
+.choices input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choices span { display: block; min-height: 44px; padding: .55rem .95rem; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
+.choices input:checked + span { background: var(--accent); border-color: var(--accent); color: #06202a; font-weight: 600; }
+.choices input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.send { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 .75rem; }
+button { font: inherit; font-weight: 600; min-height: 48px; padding: .6rem 1.3rem; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+button.main { background: var(--accent); color: #06202a; }
+button.quiet { border-color: transparent; color: var(--dim); font-weight: 400; padding-inline: .5rem; }
+#status { min-height: 1.6rem; margin: 0 0 .5rem; }
+#status.bad { color: var(--bad); }
+#preview { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Help test Neon Space Bouncer</h1>
+<p class="dim">Half an hour is enough, and blunt is better than polite. <a href="#form">Go to the form</a></p>
+
+<h2>Set up</h2>
+<ol>
+<li>Get Apple’s free TestFlight app, open the invite link and install the game. An iPhone or iPad needs iOS 17 or later.</li>
+<li>Turn the sound on.</li>
+<li>Note the version and build number that TestFlight shows for the game.</li>
+</ol>
+
+<h2>Play</h2>
+<ol>
+<li><strong>First sitting, about 30 minutes.</strong> Start at wave 1 and try to beat the boss on wave 10. A wave takes about a minute. If something is unclear, write it down instead of asking.</li>
+<li><strong>When you lose,</strong> note the wave and what beat you.</li>
+<li><strong>After that,</strong> go as far as you like. There are 100 waves, and nobody expects you to see them all.</li>
+</ol>
+
+<h2>What to look for</h2>
+<dl class="look">
+<div><dt>The start <span>· wave 1</span></dt><dd>Did you know what to do?</dd></div>
+<div><dt>Difficulty, early <span>· waves 1 to 10</span></dt><dd>Too easy, right or too hard? Where did you first lose?</dd></div>
+<div><dt>Difficulty, middle <span>· waves 11 to 30</span></dt><dd>Moving gates come on wave 12, snipers on 15, locked gates on 21. Could you see each danger in time to dodge?</dd></div>
+<div><dt>Difficulty, late <span>· wave 31 and up</span></dt><dd>Every ten waves bring something new. Did you understand it without being told?</dd></div>
+<div><dt>Boss fights <span>· small ones on 5, 7, 13, 15, 18, 23, 25 and 28, a big one every tenth wave</span></dt><dd>Could you tell where the attack would land? Was the fight too long?</dd></div>
+<div><dt>Upgrades <span>· between waves</span></dt><dd>Did leveling up and merging feel worth it?</dd></div>
+<div><dt>Ads <span>· iPhone and iPad</span></dt><dd>After a wave you can watch one for double coins. After a loss past wave 5, one brings your squad back. Past wave 5, one also plays after every third wave. Did it play, close and pay out? Did the game’s sound come back? Too many?</dd></div>
+<div><dt>Purchases <span>· the shop opens once you clear wave 5</span></dt><dd>Buy both, after you have seen an ad between waves. Did you get what it said?</dd></div>
+<div><dt>Your device <span>· all the time</span></dt><dd>Is any text cut off? Does it stutter when the screen is full? Does steering feel exact?</dd></div>
+</dl>
+<p><strong>On an iPhone Duo,</strong> fold and open it during a wave; the game should pause. <strong>On an iPad,</strong> turn it sideways. <strong>On an Apple TV,</strong> hold left or right on the remote’s round pad to steer; there are no ads and no shop there.</p>
+
+<h2>When something goes wrong</h2>
+<ul>
+<li>Take a screenshot. TestFlight offers to send it to me with a note.</li>
+<li>If the game closes by itself, say yes when TestFlight asks to send a report.</li>
+<li>Write down the wave, what you did just before, and whether it happens again.</li>
+</ul>
+
+<h2>This is normal</h2>
+<ul>
+<li>Ads are test ads, and purchases cost nothing, even though Apple’s payment sheet shows a price.</li>
+<li>Your progress lives on your device. Deleting the game deletes it.</li>
+<li>A test version stops working after 90 days.</li>
+<li>I cannot see how you play. I only know what you tell me.</li>
+</ul>
+
+<h2 id="form">Tell me how it went</h2>
+<p>Answer what you can and skip the rest. The form writes an email that you can read before you send it. This page sends nothing by itself.</p>
+<noscript><p>The form needs JavaScript. You can write to <a href="mailto:riddle-nether.6i@icloud.com">riddle-nether.6i@icloud.com</a> instead.</p></noscript>
+
+<form id="feedback" autocomplete="off">
+<div class="pair">
+<div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name"></div>
+<div class="field"><label for="device">Device and model</label><input type="text" id="device" name="device" placeholder="iPhone 16, iPad Air, Apple TV 4K"></div>
+<div class="field"><label for="system">System version</label><input type="text" id="system" name="system" placeholder="iOS 27.3"></div>
+<div class="field"><label for="build">Build number, from TestFlight</label><input type="text" id="build" name="build"></div>
+<div class="field"><label for="furthest">Furthest wave you reached</label><input type="number" id="furthest" name="furthest" min="1" max="100" inputmode="numeric"></div>
+<div class="field"><label for="lost">First wave you lost</label><input type="number" id="lost" name="lost" min="1" max="100" inputmode="numeric"></div>
+</div>
+<div class="field"><label for="beat">What beat you there?</label><textarea id="beat" name="beat"></textarea></div>
+
+<fieldset class="field"><legend>How hard was it?</legend><div class="choices" data-name="difficulty" data-options="Too easy|A bit easy|Right|A bit hard|Too hard"></div></fieldset>
+
+<fieldset class="field"><legend>How were the boss fights?</legend><div class="choices" data-name="boss" data-options="Fair|Too easy|Too hard|Confusing|Did not reach one"></div>
+<label class="hint" for="bossnote">Which one, and why?</label><textarea id="bossnote" name="bossnote"></textarea></fieldset>
+
+<fieldset class="field"><legend>Did the ads work?</legend><div class="choices" data-name="ads" data-options="Worked|Had a problem|Did not see one"></div>
+<label class="hint" for="adsnote">What went wrong, or were there too many?</label><textarea id="adsnote" name="adsnote"></textarea></fieldset>
+
+<fieldset class="field"><legend>Did the purchases work?</legend><div class="choices" data-name="buy" data-options="Worked|Had a problem|Did not try"></div>
+<label class="hint" for="buynote">What went wrong?</label><textarea id="buynote" name="buynote"></textarea></fieldset>
+
+<div class="field"><label for="problems">Anything wrong on your device?</label><p class="hint" id="problems-hint">Cut-off text, stutter, steering, sound, crashes. Say on which wave.</p><textarea id="problems" name="problems" aria-describedby="problems-hint"></textarea></div>
+<div class="field"><label for="bored">Where did you get bored or confused?</label><textarea id="bored" name="bored"></textarea></div>
+<fieldset class="field"><legend>Would you play it again tomorrow?</legend><div class="choices" data-name="again" data-options="Yes|Maybe|No"></div></fieldset>
+<div class="field"><label for="change">If you could change one thing, what would it be?</label><textarea id="change" name="change"></textarea></div>
+
+<div class="send">
+<button type="submit" class="main">Write the email</button>
+<button type="button" id="copy">Copy the text</button>
+<button type="button" id="clear" class="quiet">Clear the form</button>
+</div>
+<p id="status" role="status"></p>
+<pre id="preview" hidden></pre>
+</form>
+
+<footer>Your answers stay in this browser until you send the email or clear the form. <a href="/neon-bouncer/privacy/">Privacy policy</a></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var ADDRESS = "riddle-nether.6i@icloud.com";
+  var KEY = "nsb-feedback-draft";
+  var form = document.getElementById("feedback");
+  var status = document.getElementById("status");
+  var preview = document.getElementById("preview");
+
+  form.querySelectorAll(".choices").forEach(function (box) {
+    box.dataset.options.split("|").forEach(function (option) {
+      var label = document.createElement("label");
+      var input = document.createElement("input");
+      var text = document.createElement("span");
+      input.type = "radio";
+      input.name = box.dataset.name;
+      input.value = option;
+      text.textContent = option;
+      label.append(input, text);
+      box.append(label);
+    });
+  });
+
+  function value(name) { return String(new FormData(form).get(name) || "").trim(); }
+  function both(choice, note) { return [value(choice), value(note)].filter(Boolean).join(". "); }
+
+  // Same order as the questions in the kit and the columns of the results sheet.
+  function answers() {
+    return [
+      ["Name", value("name")],
+      ["Device", value("device")],
+      ["System version", value("system")],
+      ["Build", value("build")],
+      ["Furthest wave", value("furthest")],
+      ["First wave lost", value("lost")],
+      ["What beat them", value("beat")],
+      ["Difficulty", value("difficulty")],
+      ["Boss fights", both("boss", "bossnote")],
+      ["Ads", both("ads", "adsnote")],
+      ["Purchases", both("buy", "buynote")],
+      ["Device problems", value("problems")],
+      ["Bored or confused", value("bored")],
+      ["Play again tomorrow", value("again")],
+      ["One change", value("change")]
+    ];
+  }
+
+  function text() {
+    return "Neon Space Bouncer feedback\n\n" + answers().map(function (pair) {
+      return pair[0] + ": " + (pair[1] || "-");
+    }).join("\n");
+  }
+
+  function say(message, bad) {
+    status.textContent = message;
+    status.className = bad ? "bad" : "";
+  }
+
+  function ready() {
+    if (answers().some(function (pair) { return pair[1]; })) {
+      preview.textContent = text();
+      preview.hidden = false;
+      return true;
+    }
+    say("The form is still empty. One answer is enough.", true);
+    return false;
+  }
+
+  function save() {
+    var draft = {};
+    new FormData(form).forEach(function (v, k) { if (v) { draft[k] = v; } });
+    try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch (e) { /* private window: no draft */ }
+  }
+
+  function restore() {
+    var draft;
+    try { draft = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return; }
+    Object.keys(draft || {}).forEach(function (name) {
+      var field = form.elements[name];
+      if (field) { field.value = draft[name]; }
+    });
+  }
+
+  form.addEventListener("input", save);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!ready()) { return; }
+    var who = value("name");
+    var subject = "Neon Space Bouncer feedback" + (who ? " from " + who : "");
+    location.href = "mailto:" + ADDRESS + "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(text().replace(/\n/g, "\r\n"));
+    say("Your mail app should open with the text below. If it does not, copy the text and send it to " + ADDRESS + ".");
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    if (!ready()) { return; }
+    var done = function () { say("Copied. Paste it into an email to " + ADDRESS + ", or into a message to me."); };
+    var failed = function () { say("Your browser did not allow copying. Select the text below and copy it.", true); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text()).then(done, failed);
+    } else { failed(); }
+  });
+
+  document.getElementById("clear").addEventListener("click", function (event) {
+    var button = event.currentTarget;
+    if (button.dataset.sure !== "yes") {
+      button.dataset.sure = "yes";
+      button.textContent = "Tap again to clear everything";
+      setTimeout(function () { button.dataset.sure = ""; button.textContent = "Clear the form"; }, 4000);
+      return;
+    }
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) { /* nothing was kept */ }
+    preview.hidden = true;
+    button.dataset.sure = "";
+    button.textContent = "Clear the form";
+    say("Cleared.");
+  });
+
+  restore();
+}());
+</script>
+</body>
+</html>
