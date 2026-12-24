@@ -39,7 +39,7 @@ button.go { width: 100%; font: inherit; font-weight: 700; cursor: pointer; }
 <script>
 // The code after "#" is read here, in your browser. Its parts: scripts/core/Rival.gd in the game.
 function show() {
-	const code = (location.hash.match(/1(\.[0-9a-z]{1,12}){3}(\.(-|[a-z0-9_]{1,40}~\d{1,2}~\d{1,6}~\d{1,6})){3}\.[0-9a-f]{4}$/) || [""])[0];
+	const code = (location.hash.match(/1(\.[0-9a-z]{1,12}){3}\.(-|[0-9a-z]{1,12})\.[0-9a-z]{1,6}(\.(-|[a-z0-9_]{1,40}~\d{1,2}~\d{1,6}~\d{1,6})){3}\.(-|[a-z0-9_]{1,40})\.[0-9a-f]{4}$/) || [""])[0];
 	document.getElementById("dare").hidden = !code;
 	document.getElementById("none").hidden = !!code;
 	if (!code) return;
