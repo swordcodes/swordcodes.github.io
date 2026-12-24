@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["69WT6X44L9.com.swordcodes.neonbouncer"],
+        "components": [{ "/": "/neon-bouncer/beat/*", "comment": "A friend's wave to beat" }]
+      }
+    ]
+  }
+}

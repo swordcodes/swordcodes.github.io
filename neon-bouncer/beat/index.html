@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beat my wave in Neon Space Bouncer</title>
+<meta name="description" content="A friend dares you: the same wave, the same gear. Can you keep more of the squad?">
+<meta property="og:title" content="Beat my wave in Neon Space Bouncer">
+<meta property="og:description" content="The same wave, the same gear. Can you keep more of the squad?">
+<link rel="stylesheet" href="/style.css">
+<style>
+main { text-align: center; }
+.wave { font-size: clamp(4rem, 26vw, 8rem); line-height: 1; font-weight: 700; margin: 1rem 0; color: #5dff8f; }
+.go { display: block; max-width: 22rem; margin: 1.5rem auto .75rem; padding: .9rem 1.25rem; border-radius: 10px; background: #5dff8f; color: #06200f; font-weight: 700; text-decoration: none; }
+.go.second { background: none; border: 1px solid var(--accent); color: var(--accent); }
+button.go { width: 100%; font: inherit; font-weight: 700; cursor: pointer; }
+:is(.go):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<p class="dim">NEON SPACE BOUNCER</p>
+<h1 id="title">Beat my wave</h1>
+<div id="dare" hidden>
+<p class="wave" id="wave"></p>
+<p id="units"></p>
+<p class="dim">You play the same wave with the same gear as your friend. Finish it with more of the squad left.</p>
+<a class="go" id="open" href="/neon-bouncer/">Play it in the game</a>
+<button class="go second" id="copy" type="button">Copy the link</button>
+<p class="dim" id="copied" role="status"></p>
+</div>
+<p id="none">This link is not complete. Ask your friend to send it again.</p>
+<!-- STORE: when the game is on the App Store, put its address in the next line and take "hidden" out. -->
+<p id="store" hidden><a class="go second" href="https://apps.apple.com/">Get the game</a></p>
+<p class="dim">No game yet? Get it for iPhone, iPad, Mac or Apple TV, then open this link once more.</p>
+<footer>The challenge is in the link itself. This page sends it to nobody. <a href="/neon-bouncer/privacy/">Privacy policy</a></footer>
+</main>
+<script>
+// The code after "#" is read here, in your browser. Its parts: scripts/core/Rival.gd in the game.
+function show() {
+	const code = (location.hash.match(/1(\.[0-9a-z]{1,12}){3}(\.(-|[a-z0-9_]{1,40}~\d{1,2}~\d{1,6}~\d{1,6})){3}\.[0-9a-f]{4}$/) || [""])[0];
+	document.getElementById("dare").hidden = !code;
+	document.getElementById("none").hidden = !!code;
+	if (!code) return;
+	const part = code.split(".");
+	const wave = parseInt(part[1], 36), units = parseInt(part[2], 36);
+	document.getElementById("title").textContent = "Can you beat this wave?";
+	document.getElementById("wave").textContent = wave.toLocaleString("en");
+	document.getElementById("units").textContent = "Your friend cleared it with " + units.toLocaleString("en") + " left in the squad.";
+	document.getElementById("open").href = "neonbouncer://beat#" + code;
+}
+document.getElementById("copy").addEventListener("click", async () => {
+	const said = document.getElementById("copied");
+	try {
+		await navigator.clipboard.writeText(location.href);
+		said.textContent = "Copied. In the game: trophy, A Friend's Wave, Paste a Link.";
+	} catch {
+		said.textContent = "Copying did not work. Copy the address of this page instead.";
+	}
+});
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
